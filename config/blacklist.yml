@@ -1,0 +1,78 @@
+# Blacklist Configuration
+# 黑名单配置 - 禁止使用的开源组件
+
+entries:
+  # Known vulnerable components
+  - groupId: "log4j"
+    artifactId: "log4j"
+    version: "*"
+    reason: "Log4j 1.x is end-of-life and has known security vulnerabilities"
+    cveId: "CVE-2021-44228"
+    severity: "CRITICAL"
+    addedDate: "2024-01-01T00:00:00"
+    addedBy: "security@company.com"
+
+  - groupId: "org.apache.logging.log4j"
+    artifactId: "log4j-core"
+    version: "2.14.*"
+    reason: "Log4j 2.14.x has critical RCE vulnerability"
+    cveId: "CVE-2021-44228"
+    severity: "CRITICAL"
+    addedDate: "2024-01-01T00:00:00"
+    addedBy: "security@company.com"
+
+  # Components with license issues
+  - groupId: "org.json"
+    artifactId: "json"
+    version: "*"
+    reason: "JSON.org license requires attribution and may have commercial restrictions"
+    severity: "MEDIUM"
+    addedDate: "2024-01-15T00:00:00"
+    addedBy: "legal@company.com"
+
+  # Deprecated or problematic components
+  - groupId: "commons-logging"
+    artifactId: "commons-logging"
+    version: "*"
+    reason: "Deprecated, use SLF4J with jcl-over-slf4j instead"
+    severity: "LOW"
+    addedDate: "2024-01-20T00:00:00"
+    addedBy: "architecture@company.com"
+
+  - groupId: "com.google.guava"
+    artifactId: "guava"
+    version: "20.0"
+    reason: "Guava 20.0 has known security vulnerabilities"
+    cveId: "CVE-2018-10237"
+    severity: "HIGH"
+    addedDate: "2024-02-01T00:00:00"
+    addedBy: "security@company.com"
+
+  # Components with known vulnerabilities
+  - groupId: "org.apache.struts"
+    artifactId: "struts2-core"
+    version: "2.3.*"
+    reason: "Struts 2.3.x has multiple critical security vulnerabilities"
+    cveId: "CVE-2017-5638"
+    severity: "CRITICAL"
+    addedDate: "2024-02-10T00:00:00"
+    addedBy: "security@company.com"
+
+  - groupId: "org.bouncycastle"
+    artifactId: "bcprov-jdk15on"
+    version: "1.*"
+    reason: "BouncyCastle 1.x has known vulnerabilities, use bcprov-jdk18on instead"
+    cveId: "CVE-2020-26939"
+    severity: "HIGH"
+    addedDate: "2024-02-15T00:00:00"
+    addedBy: "security@company.com"
+
+  # Fastjson - known for vulnerabilities
+  - groupId: "com.alibaba"
+    artifactId: "fastjson"
+    version: "1.2.*"
+    reason: "Fastjson has multiple critical deserialization vulnerabilities"
+    cveId: "CVE-2022-25845"
+    severity: "CRITICAL"
+    addedDate: "2024-02-20T00:00:00"
+    addedBy: "security@company.com"

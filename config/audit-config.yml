@@ -1,0 +1,52 @@
+# OSS Audit Tool Configuration
+# 开源组件审计工具配置文件
+
+# Whitelist file path
+whitelistPath: ./config/whitelist.yml
+
+# Blacklist file path
+blacklistPath: ./config/blacklist.yml
+
+# Output directory for reports
+outputDirectory: ./reports
+
+# Output format: html, json, excel
+outputFormat: html
+
+# Git configuration
+git:
+  # Username for authentication (optional)
+  username: ""
+  # Password for authentication (optional)
+  password: ""
+  # Personal access token (optional, recommended)
+  token: ""
+  # Proxy settings (optional)
+  proxyHost: ""
+  proxyPort: 0
+
+# Scan configuration
+scan:
+  # Include test scope dependencies
+  includeTestScope: false
+  # Include provided scope dependencies
+  includeProvidedScope: false
+  # Resolve property placeholders in POM files
+  resolveProperties: true
+  # Exclude patterns for POM files
+  excludePatterns:
+    - "**/target/**"
+    - "**/node_modules/**"
+
+# Repositories for batch scanning (optional)
+repositories:
+  - name: "project-a"
+    url: "https://git.company.com/project-a.git"
+    branch: "main"
+    baseCommit: ""
+    localPath: ""
+  - name: "project-b"
+    url: "https://git.company.com/project-b.git"
+    branch: "develop"
+    baseCommit: ""
+    localPath: ""
